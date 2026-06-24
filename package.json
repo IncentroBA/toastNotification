@@ -1,0 +1,31 @@
+{
+  "name": "toastnotification",
+  "widgetName": "ToastNotification",
+  "version": "1.0.1",
+  "description": "Widget used to add toast notifications to your application. Based on https://github.com/fkhadra/react-toastify",
+  "copyright": "2026 Incentro International B.V.",
+  "author": "Pauline ten Brinke",
+  "config": {
+    "projectPath": "../..//",
+    "mendixHost": "http://localhost:8080",
+    "developmentPort": "3000"
+  },
+  "packagePath": "incentro",
+  "scripts": {
+    "start": "pluggable-widgets-tools start:server --open",
+    "dev": "pluggable-widgets-tools start:web",
+    "build": "pluggable-widgets-tools build:web",
+    "lint": "pluggable-widgets-tools lint",
+    "lint:fix": "pluggable-widgets-tools lint:fix",
+    "prerelease": "npm run lint",
+    "release": "pluggable-widgets-tools release:web"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@mendix/pluggable-widgets-tools": "^11.11.0"
+  },
+  "dependencies": {
+    "classnames": "^2.5.1",
+    "react-toastify": "^11.1.0"
+  }
+}

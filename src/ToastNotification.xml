@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="incentro.toastnotification.ToastNotification" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Toast Notification</name>
+    <description>Widget used to add toast notifications to your application. Based on https://github.com/fkhadra/react-toastify</description>
+    <icon/>
+    <properties>
+        <propertyGroup caption="General">
+            <property key="showNotification" type="attribute" required="true">
+                <caption>Show Notification</caption>
+                <description>Boolean that can be set to true to trigger the toast notification.</description>
+                <attributeTypes>
+                    <attributeType name="Boolean"/>
+                </attributeTypes>
+            </property>
+            <!-- TODO: update key -->
+            <property key="notificationText" type="attribute" required="true"> 
+                <caption>Message</caption>
+                <description>Text to show in the notification.</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="className" type="attribute" required="false">
+                <caption>Class</caption>
+                <description>Class to give to a specific notification.</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Actions">
+            <property key="onShowAction" type="action" required="false">
+                <caption>On Show Action</caption>
+                <description>Action to trigger the notification is shown, e.g. to commit the object such that the notification is not shown again.</description>
+            </property>
+            <property key="onCloseAction" type="action" required="false">
+                <caption>On Close Action</caption>
+                <description>Action to trigger the notification is closed.</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Behavior">
+            <property key="position" type="enumeration" required="true" defaultValue="topRight">
+                <caption>Position</caption>
+                <description>Position of the notification.</description>
+                <enumerationValues>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topCenter">Top center</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomCenter">Bottom center</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="transition" type="enumeration" required="true" defaultValue="Bounce">
+                <caption>Transition</caption>
+                <description>How the notification will pop up on the screen.</description>
+                <enumerationValues>
+                    <enumerationValue key="Bounce">Bounce</enumerationValue>
+                    <enumerationValue key="Slide">Slide</enumerationValue>
+                    <enumerationValue key="Zoom">Zoom</enumerationValue>
+                    <enumerationValue key="Flip">Flip</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="hideProgressBar" type="boolean" required="true" defaultValue="false">
+                <caption>Hide progress bar</caption>
+                <description>Whether or not to show the progress bar.</description>
+            </property>
+            <property key="pauseOnHover" type="boolean" required="true" defaultValue="true">
+                <caption>Pause on hover</caption>
+                <description>Whether or not to pause the timer when hovering over the notification.</description>
+            </property>
+            <property key="pauseOnFocusLoss" type="boolean" required="true" defaultValue="true">
+                <caption>Pause on focus loss</caption>
+                <description>Whether or not to pause the timer when the window loses focus.</description>
+            </property>
+            <property key="rtl" type="boolean" required="true" defaultValue="false">
+                <caption>Right to left</caption>
+                <description>Show content right to left.</description>
+            </property>
+            <property key="newestOnTop" type="boolean" required="true" defaultValue="false">
+                <caption>Newest on top</caption>
+                <description>Show newest notification on top.</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Close notification">
+            <property key="autoCloseContainer" type="integer" required="true" defaultValue="5000">
+                <caption>Close after</caption>
+                <description>Notification will be closed after this time (in ms). Set to 0 to let the user close it himself.
+Can be overwriten for a specific notification with attribute below.</description>
+            </property>
+            <!-- TODO: Attribute als parameter gebruiken hierboven -->
+            <property key="autoCloseNotification" type="attribute" required="false">
+                <caption>Close after attribute</caption>
+                <description>Attribute used to overwrite above property for a specific notification.</description>
+                <attributeTypes>
+                    <attributeType name="Integer"/>
+                </attributeTypes>
+            </property>
+            <property key="closeButton" type="boolean" required="true" defaultValue="true">
+                <caption>Close button</caption>
+                <description>Whether or not to show a close button.</description>
+            </property>
+            <property key="closeOnClick" type="boolean" required="true" defaultValue="true">
+                <caption>Close on click</caption>
+                <description>Close notification when clicked.</description>
+            </property>
+            <property key="draggable" type="boolean" required="true" defaultValue="true">
+                <caption>Draggable</caption>
+                <description>Whether or not the notification can be dragged to close it.</description>
+            </property>
+            <property key="draggablePercent" type="integer" required="true" defaultValue="80">
+                <caption>Draggable percent</caption>
+                <description>The percentage of the notifications width that the notification can be dragged after which it will be closed.</description>
+            </property>            
+        </propertyGroup>
+    </properties>
+</widget>
